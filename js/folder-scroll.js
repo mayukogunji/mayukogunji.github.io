@@ -30,19 +30,19 @@
   const folderSettings = {
     blue: {
       order: 0,
-      closed: { x: -78.5, y: -0.6, rotation: -2.8 },
+      closed: { x: -82.5, y: -0.6, rotation: -2.8 },
       open:   { x:   -3, y: -0.6, rotation:  2.8 },
       mobile: { closedX: -105, openX: 9 }
     },
     zebra: {
       order: 1,
-      closed: { x: -82.5, y:  0.4, rotation:  2.7 },
+      closed: { x: -87, y:  0.4, rotation:  2.7 },
       open:   { x:   -6, y:  0.4, rotation:  -2 },
       mobile: { closedX: -110, openX: 4 }
     },
     green: {
       order: 2,
-      closed: { x: -84.5, y:  1.1, rotation: -2.2 },
+      closed: { x: -90.5, y:  1.1, rotation: -2.2 },
       open:   { x:  -10.7, y:  1.1, rotation: 1.1 },
       mobile: { closedX: -113, openX: -2 }
     }
@@ -50,7 +50,7 @@
 
   // 3段階を重ねずに進める。スクロールを戻すと完全に逆順で閉じる。
   const phaseStep = 1 / 3;
-  const phaseLength = 0.30; // 3%ずつ短い間をあけ、同時に動いて見えないようにする
+  const phaseLength = 0.01; // 3%ずつ短い間をあけ、同時に動いて見えないようにする
 
   let frameRequested = false;
   let clickedFolder = null;

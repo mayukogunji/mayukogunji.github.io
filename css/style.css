@@ -1,7 +1,7 @@
 @charset "utf-8";
 
  :root {
-  --plum: #6b1515;
+  --plum: #570f0f;
   --blue: #B6DBE4;
   --white: #efeac3;
   /* ナビ画像下端までをページの上部余白として確保 */
@@ -128,6 +128,7 @@ a {
 
 .nav-left,
 .nav-right {
+  display: block;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -197,7 +198,9 @@ a {
   line-height: 1;
   white-space: nowrap;
 
-  text-shadow: 0 1px 3px rgba(20, 40, 45, 0.55);
+  -webkit-text-stroke: 0.07rem var(--blue);
+
+  text-shadow: 0.2rem 0.2rem 0.3rem rgba(20, 40, 45, 0.67);
 
   transform: translateX(-50%) rotate(-7deg);
   pointer-events: none;
@@ -257,14 +260,15 @@ footer p{
 }
 
 .top_img {
-  width: 12%;
+  width: 120px;
   filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.27));
 
 }
 
 .top_img img{
-  width: 100%;
+  max-width: 100%;
 }
+
 
 .scrolltoexpore {
   position: absolute;
@@ -277,7 +281,8 @@ footer p{
 }
 
 .scrolltoexpore p,
-.top_text p{
+.top_text p,
+.top_text_sp p{
   font-family: "Poppins", sans-serif;
   font-weight: 800;
   color: var(--plum);
@@ -290,8 +295,9 @@ footer p{
   margin: 0 auto;
 }
 
-
-
+.top_text_sp{
+  display: none;
+}
 
 
 
@@ -324,18 +330,21 @@ footer p{
 .folder {
   position: absolute;
   top: 55%;
-  left: 0;
-  width: var(--folder-width);
+  right: 0;
+  left: auto;
+
+  height: 80vh;
+  width: auto;
   aspect-ratio: 1865 / 762;
-  height: auto;
+
   transform: translate3d(var(--x, -90vw), calc(-50% + var(--y, 0vh)), 0)
-             rotate(var(--rotation, 0deg));
+              rotate(var(--rotation, 0deg));
   transform-origin: 50% 50%;
   will-change: transform;
 
   pointer-events: auto;
-cursor: pointer;
-transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+  cursor: pointer;
+  transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
 
   filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.14));
 }
@@ -398,6 +407,7 @@ transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
   overflow: hidden;
   pointer-events: auto;
 }
+
 
 /* =====================================================
    PAGE SECTIONS
@@ -462,6 +472,7 @@ body.works-page main {
   justify-content: flex-end;
   gap: 50px;
   padding: 30px 0;
+  align-items: center;
 }
 
 .folder--blue .profile{
@@ -474,12 +485,12 @@ body.works-page main {
 }
 
 .folder--blue .profile > img{
-  width: 90%;
+  max-width: 90%;
   margin-bottom: 10px;
 }
 
 .folder--blue .profile-title img{
-  width: 20px;
+  max-width: 20px;
   margin-right: 5px;
 }
 
@@ -490,7 +501,7 @@ body.works-page main {
   font-style: normal;
   color: #fcf3e0;
   letter-spacing: -0.05em;
-  font-size: 20px;
+  font-size: clamp(13px, 1.5vw, 20px);
   margin-top: 20px;
   margin-bottom: 10px;
   border-bottom: #B6DBE4 solid 1px;
@@ -505,7 +516,7 @@ body.works-page main {
 }
 
 .folder--blue .language img{
-  width: 40px;
+  max-width: 40px;
   height: auto;
 }
 
@@ -516,7 +527,7 @@ body.works-page main {
   font-weight: 400;
   font-style: normal;
   color: #fcf3e0;
-  font-size: 12px; 
+  font-size: clamp(9px, 1.5vw, 12px);
   line-height: 20px;
   margin-bottom: 30px;
 }
@@ -557,8 +568,7 @@ body.works-page main {
 }
 
 .skill-rating img {
-  width: 25%;
-  max-width: 26px;
+  max-width: 25%;
   height: auto;
   object-fit: contain;
 }
@@ -582,8 +592,7 @@ body.works-page main {
 }
 
 .designfield_icon img{
-  width: 80%;
-  margin-left: auto;
+  max-width: 80%;
 }
 
 .designfield_text{
@@ -601,12 +610,13 @@ body.works-page main {
   color: #fcf3e0;
 
   letter-spacing: -0.05em;
-  font-size: 16px;
+  font-size: clamp(12px, 1.5vw, 16px);
+
 }
 
 .designfield_text p{
   margin-top: 10px;
-  font-size: 12px;
+  font-size: clamp(9px, 1.5vw, 12px);
   font-family: "Kiwi Maru", serif;
   font-weight: 400;
   font-style: normal;
@@ -628,8 +638,8 @@ body.works-page main {
   right: 7%;
   width: 70%;
 
-  top: 12%;
-  bottom: 13%;
+  top: 10%;
+  bottom: 10%;
 }
 
 .works-grid {
@@ -639,7 +649,8 @@ body.works-page main {
 
   width: 100%;
   height: 100%;
-  gap: 39px;
+  column-gap: 4%;
+  row-gap: 8%;
 }
 
 /* 各作品のカード */
@@ -658,10 +669,10 @@ body.works-page main {
   position: absolute;
   inset: 0;
 
-  width: 100%;
+  max-width: 100%;
   height: 100%;
-  padding: 10px;
-
+  padding: 25px;
+  margin: 0 auto;
   object-fit: contain;
 
   transition:
@@ -808,46 +819,208 @@ body.works-page .site-header.is-hidden {
     --folder-width: 124vw;
   }
 
-  .header-ornament {
-    top: -9vw;
-    width: 130vw;
-    left: -15vw;
-  }
 
-  .global-nav {
-    grid-template-columns: 0.8fr 0.8fr 2.2fr 0.8fr 0.8fr;
-    gap: 1px;
-    padding: 18px 2.5% 0;
-    font-size: clamp(8px, 2.1vw, 11px);
-  }
 
-  .global-nav > a:not(.brand-mark) {
-    padding: 3px 1px;
-  }
 
-  .brand-mark {
-    margin-top: 0;
-  }
 
-  .brand-name {
-    font-size: clamp(17px, 4.1vw, 30px);
-    transform: scaleX(0.9);
-  }
 
-  .brand-script {
-    top: 0.38em;
-    font-size: clamp(22px, 6vw, 42px);
-  }
+/* =====================================================
+   TOP💛💛💛ヘッダー
+===================================================== */
+.nav-left,
+.nav-right{
+  display: none;
+}
 
-  .folder {
-    top: 50%;
-    aspect-ratio: 1865 / 762;
-  }
+.header-ornament {
+  top: -5vw;
+  width: 230vw;
+  left: 50%;
+  transform: translateX(-50%);
+}
 
-  .page-section {
-    min-height: 100vh;
-    min-height: 100svh;
-  }
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 120px;
+  pointer-events: none;
+}
+
+.brand-mark{
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 0;
+  text-align: center;
+
+  width: max-content;
+  max-width: none;
+  flex: none;
+  margin: 0;
+}
+
+/* Portfolioの筆記体ロゴ */
+.brand-script {
+  top: 0.4em;
+  font-size: 17vw;
+  text-shadow: 0.05rem 0.05rem 0.15rem rgba(20, 40, 45, 0.55);
+
+}
+
+/* MAYUKO GUNJIの文字 */
+.brand-name {
+  font-size: 5.5vw;
+  text-align: center;
+  align-items: center;
+}
+
+/* =====================================================
+   TOP💛💛💛ヒーロー
+===================================================== */
+
+/* TOPの装飾エリア */
+.top-decoration {
+  width: 100%;
+  gap: 5vw;
+  justify-content: center;
+  top: 50%;
+  padding: 0;
+}
+
+.top_img{
+  width: 25vw;
+}
+
+.top_text{
+  display: none;
+}
+
+.top_text_sp{
+  display: block;
+  text-align: center;
+  font-size: 8px;
+}
+
+/* =====================================================
+   TOP💛💛💛フォルダー
+===================================================== */
+.page-section {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+
+.folder {
+  top: 60%;
+  aspect-ratio: 709 / 688;
+  right: 20%;
+  left: auto;
+
+  height: 75svh;
+  width: auto;
+}
+
+
+.folder-content {
+  overflow-y: scroll;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  inset: 3% 10%;
+}
+
+.folder-texture {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+
+
+
+/* =====================================================
+   TOP💙💙💙💙ABOUT
+===================================================== */
+
+.folder--blue .folder-content{
+  flex-direction: column;
+  gap: 20px;
+  padding: 0 0;
+  align-items: flex-end;
+}
+
+.folder--blue .profile,
+.folder--blue .career_tools,
+.folder--blue .designfield{
+  width: 60vw;
+}
+
+/* =====================================================
+   TOP💙💙💙💙WORKS
+===================================================== */
+
+/* WORKSのグリッド */
+/* WORKS：中身全体を80%にして右寄せ */
+.folder--zebra .folder-content {
+  left: auto;
+  right: 12%;
+  width: 60vw;
+
+  top: 7%;
+  bottom: 7%;
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+
+  width: 100%;
+  height: 100%;
+  column-gap: 6%;
+  row-gap: 4%;
+}
+
+/* 画像共通 */
+.work-card img {
+  padding: 10px 10px;
+  margin: 0 auto;
+
+filter: drop-shadow(4px 6px 2px rgba(0, 0, 0, 0.25));
+
+}
+
+
+
+
+
+/* =====================================================
+   TOP💙💙💙💙CONTACT
+===================================================== */
+
+
+
+/* 背景の大きな文字画像 */
+.page-section--contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image: url("../img/MayukoGunji_sp.png");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100% auto;
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+
+
+
+
+
 }
 
 @media (prefers-reduced-motion: reduce) {
