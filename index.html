@@ -27,7 +27,7 @@
 <!-----------------💜💜💜 ready関数 💜💜💜----------------->
 <script>
 $(function(){
-  $('.movies').slick({
+  $('.webmies').slick({
     autoplay: true, // 自動でスクロール
     autoplaySpeed: 0, // 自動再生のスライド切り替えまでの時間を設定
     speed: 9000, // スライドが流れる速度を設定
@@ -61,15 +61,15 @@ $(function () {
 <script>
 
   const sparkleImages = [
-  'img/studs_star.png',
-  'img/studs_circle.png'
+  'img/studs_star.webp',
+  'img/studs_circle.webp'
   ];
 
 
 
   let lastTime = 0;
 
-  document.addEventListener('mousemove', (e) => {
+  document.addEventListener('mousewebme', (e) => {
     // 要素が増えすぎて重くならないよう生成間隔を調整（25ミリ秒ごと）
     const now = Date.now();
     if (now - lastTime < 50) return;
@@ -112,9 +112,40 @@ function createSparkle(x, y) {
 
   // アニメーション終了後に削除
   setTimeout(() => {
-    sparkle.remove();
+    sparkle.rewebme();
   }, 800);
 }
+
+// 封筒
+
+document.addEventListener("DOMContentLoaded", () => {
+  const section = document.querySelector(".page-section--contact");
+  const card = document.querySelector(".contact-card");
+
+  if (!section || !card) return;
+
+  function moveCard() {
+    const rect = section.getBoundingClientRect();
+    const windowHeight = window.innerHeight;
+
+    // CONTACTが画面に入ってから出るまでの進行度
+    const progress = Math.max(
+      0,
+      Math.min(1, (windowHeight - rect.top) / (windowHeight + rect.height))
+    );
+
+    // 30%下から110%上まで移動
+    const y = 80 - progress * 200;
+
+    card.style.transform = `translateY(${y}%)`;
+  }
+
+  window.addEventListener("scroll", moveCard, { passive: true });
+  window.addEventListener("resize", moveCard);
+
+  moveCard();
+});
+
 </script>
 
 
@@ -136,7 +167,7 @@ function createSparkle(x, y) {
   
 <!-----------------💛💛💛 ヘッダー 💛💛💛----------------->
 <!-- 銀色の装飾画像：フォルダーより奥、ナビ文字より手前に配置 -->
-<img class="header-ornament" src="img/navi.png" alt="" aria-hidden="true">
+<img class="header-ornament" src="img/navi.webp" alt="" aria-hidden="true">
 
 <header class="site-header" id="siteHeader">
   <nav class="global-nav">
@@ -178,7 +209,7 @@ function createSparkle(x, y) {
   </div>
 
   <div class="top_img">
-   <img src="img/hero_pic.png" alt="">
+   <img src="img/hero_pic.webp" alt="">
   </div>
 
   <div class="top_text">
@@ -229,7 +260,7 @@ function createSparkle(x, y) {
       >
       <img
         class="folder-texture"
-        src="img/file_red_cutout.png"
+        src="img/file_red_cutout.webp"
         alt=""
         aria-hidden="true"
       >
@@ -241,22 +272,22 @@ function createSparkle(x, y) {
       <!-- ブルーのフォルダー内に表示する内容をここに追加 -->
 
       <div class="profile">
-        <img src="img/profile_pic.png" alt="プロフィール写真">
+        <img src="img/profile_pic.webp" alt="プロフィール写真">
         
         <h2 class="profile-title">
-          <img src="img/stone_blue.png">
+          <img src="img/stone_blue.webp">
           LANGUAGE
         </h2>
         <div class="language">
-          <img src="img/jp.png" alt="日本語">
-          <img src="img/kr.png" alt="韓国語">
-          <img src="img/en.png" alt="英語">
+          <img src="img/jp.webp" alt="日本語">
+          <img src="img/kr.webp" alt="韓国語">
+          <img src="img/en.webp" alt="英語">
         </div>
       </div>
 
       <div class="career_tools">
         <h2 class="profile-title">
-          <img src="img/stone_blue.png">
+          <img src="img/stone_blue.webp">
           CAREER
         </h2>
 
@@ -272,103 +303,103 @@ function createSparkle(x, y) {
 
 
         <h2 class="profile-title">
-          <img src="img/stone_blue.png">
+          <img src="img/stone_blue.webp">
           TOOLS
         </h2>
 
         <div class="skill-grid">
 
           <div class="skill-item">
-            <img class="skill-icon" src="img/illustrator.png" alt="イラストレーター">
+            <img class="skill-icon" src="img/illustrator.webp" alt="イラストレーター">
             <div class="skill-rating">
-              <img src="img/fill.png" alt="星">
-              <img src="img/fill.png" alt="星">
-              <img src="img/fill.png" alt="星">
+              <img src="img/fill.webp" alt="星">
+              <img src="img/fill.webp" alt="星">
+              <img src="img/fill.webp" alt="星">
             </div>
           </div>
 
           <div class="skill-item">
-            <img class="skill-icon" src="img/photoshop.png" alt="フォトショップ">
+            <img class="skill-icon" src="img/photoshop.webp" alt="フォトショップ">
             <div class="skill-rating">
-              <img src="img/fill.png" alt="星">
-              <img src="img/fill.png" alt="星">
-              <img src="img/fill.png" alt="星">
+              <img src="img/fill.webp" alt="星">
+              <img src="img/fill.webp" alt="星">
+              <img src="img/fill.webp" alt="星">
             </div>
           </div>
 
           <div class="skill-item">
-            <img class="skill-icon" src="img/indesign.png" alt="インデザイン">
+            <img class="skill-icon" src="img/indesign.webp" alt="インデザイン">
             <div class="skill-rating">
-              <img src="img/fill.png" alt="星">
-              <img src="img/outline.png" alt="中抜きの星">
-              <img src="img/outline.png" alt="中抜きの星">
+              <img src="img/fill.webp" alt="星">
+              <img src="img/outline.webp" alt="中抜きの星">
+              <img src="img/outline.webp" alt="中抜きの星">
             </div>
           </div>  
 
           
           <div class="skill-item">
-            <img class="skill-icon" src="img/procreate.png" alt="プロクリエイト">
+            <img class="skill-icon" src="img/procreate.webp" alt="プロクリエイト">
             <div class="skill-rating">
-              <img src="img/fill.png" alt="星">
-              <img src="img/fill.png" alt="星">
-              <img src="img/outline.png" alt="中抜きの星">
+              <img src="img/fill.webp" alt="星">
+              <img src="img/fill.webp" alt="星">
+              <img src="img/outline.webp" alt="中抜きの星">
             </div>
           </div>          
 
 
           <div class="skill-item">
-            <img class="skill-icon" src="img/vscode.png" alt="vscode">
+            <img class="skill-icon" src="img/vscode.webp" alt="vscode">
             <div class="skill-rating">
-              <img src="img/fill.png" alt="星">
-              <img src="img/fill.png" alt="星">
-              <img src="img/outline.png" alt="中抜きの星">
+              <img src="img/fill.webp" alt="星">
+              <img src="img/fill.webp" alt="星">
+              <img src="img/outline.webp" alt="中抜きの星">
             </div>
           </div>
 
           <div class="skill-item">
-            <img class="skill-icon" src="img/jquery.png" alt="ジェイクエリ">
+            <img class="skill-icon" src="img/jquery.webp" alt="ジェイクエリ">
             <div class="skill-rating">
-              <img src="img/fill.png" alt="星">
-              <img src="img/fill.png" alt="星">
-              <img src="img/outline.png" alt="中抜きの星">
+              <img src="img/fill.webp" alt="星">
+              <img src="img/fill.webp" alt="星">
+              <img src="img/outline.webp" alt="中抜きの星">
             </div>
           </div>
 
           <div class="skill-item">
-            <img class="skill-icon" src="img/figma.png" alt="フィグマ">
+            <img class="skill-icon" src="img/figma.webp" alt="フィグマ">
             <div class="skill-rating">
-              <img src="img/fill.png" alt="星">
-              <img src="img/fill.png" alt="星">
-              <img src="img/fill.png" alt="星">
+              <img src="img/fill.webp" alt="星">
+              <img src="img/fill.webp" alt="星">
+              <img src="img/fill.webp" alt="星">
             </div>
           </div>  
 
           
           <div class="skill-item">
-            <img class="skill-icon" src="img/github.png" alt="ギットハブ">
+            <img class="skill-icon" src="img/github.webp" alt="ギットハブ">
             <div class="skill-rating">
-              <img src="img/fill.png" alt="星">
-              <img src="img/fill.png" alt="星">
-              <img src="img/outline.png" alt="中抜きの星">
+              <img src="img/fill.webp" alt="星">
+              <img src="img/fill.webp" alt="星">
+              <img src="img/outline.webp" alt="中抜きの星">
             </div>
           </div> 
 
           <div class="skill-item">
-            <img class="skill-icon" src="img/shopify.png" alt="ショピファイ">
+            <img class="skill-icon" src="img/shopify.webp" alt="ショピファイ">
             <div class="skill-rating">
-              <img src="img/fill.png" alt="星">
-              <img src="img/outline.png" alt="中抜きの星">
-              <img src="img/outline.png" alt="中抜きの星">
+              <img src="img/fill.webp" alt="星">
+              <img src="img/outline.webp" alt="中抜きの星">
+              <img src="img/outline.webp" alt="中抜きの星">
             </div>
           </div>  
 
           
           <div class="skill-item">
-            <img class="skill-icon" src="img/nomadsculpt.png" alt="ノマドスカルプト">
+            <img class="skill-icon" src="img/nomadsculpt.webp" alt="ノマドスカルプト">
             <div class="skill-rating">
-              <img src="img/fill.png" alt="星">
-              <img src="img/fill.png" alt="星">
-              <img src="img/outline.png" alt="中抜きの星">
+              <img src="img/fill.webp" alt="星">
+              <img src="img/fill.webp" alt="星">
+              <img src="img/outline.webp" alt="中抜きの星">
             </div>
           </div> 
 
@@ -382,13 +413,13 @@ function createSparkle(x, y) {
 
       <div class="designfield">
         <h2 class="profile-title">
-          <img src="img/stone_blue.png">
+          <img src="img/stone_blue.webp">
           DESIGN FIELD
         </h2>
 
         <div class="designfield_inner">
           <div class="designfield_icon">
-            <img src="img/graphicdesign.png" alt="グラフィックデザイン">
+            <img src="img/graphicdesign.webp" alt="グラフィックデザイン">
           </div>
           <div class="designfield_text">
             <h3>
@@ -402,7 +433,7 @@ function createSparkle(x, y) {
 
         <div class="designfield_inner">
           <div class="designfield_icon">
-            <img src="img/webdesign.png" alt="グラフィックデザイン">
+            <img src="img/webdesign.webp" alt="グラフィックデザイン">
           </div>
           <div class="designfield_text">
             <h3>
@@ -416,7 +447,7 @@ function createSparkle(x, y) {
 
         <div class="designfield_inner">
           <div class="designfield_icon">
-            <img src="img/branding.png" alt="グラフィックデザイン">
+            <img src="img/branding.webp" alt="グラフィックデザイン">
           </div>
           <div class="designfield_text">
             <h3>
@@ -430,7 +461,7 @@ function createSparkle(x, y) {
 
         <div class="designfield_inner">
           <div class="designfield_icon">
-            <img src="img/editorial.png" alt="エディトリアル">
+            <img src="img/editorial.webp" alt="エディトリアル">
           </div>
           <div class="designfield_text">
             <h3>
@@ -467,7 +498,7 @@ function createSparkle(x, y) {
       >
       <img
         class="folder-texture"
-        src="img/file_zebra_cutout.png"
+        src="img/file_zebra_cutout.webp"
         alt=""
         aria-hidden="true"
       >
@@ -479,28 +510,28 @@ function createSparkle(x, y) {
 
     <!-- PALLADIUM ATELIER -->
     <a href="works/cen46.html" class="work-card has-preview">
-      <img class="ring-image" src="img/ring.png" alt="CEN46">
+      <img class="ring-image" src="img/ring.webp" alt="CEN46">
 
       <img class="work-preview"
-           src="img/desktop_cen46.png"
+           src="img/desktop_cen46.webp"
            alt="CEN46">
     </a>
 
     <!-- OM HAUS -->
     <a href="works/omhaus.html" class="work-card has-preview">
       <img class="work-object"
-           src="img/squeegee.png"
+           src="img/squeegee.webp"
            alt="オムハウス">
 
       <img class="work-preview"
-           src="img/desktop_omhaus.png"
+           src="img/desktop_omhaus.webp"
            alt="オムハウス">
     </a>
 
     <!-- BOOK -->
     <a href="works/bookcover.html" class="work-card has-preview">
       <img class="work-object"
-           src="img/books.png"
+           src="img/books.webp"
            alt="装丁デザイン">
 
       <img class="work-preview"
@@ -524,11 +555,11 @@ function createSparkle(x, y) {
     <!-- CHAIR SHOP -->
     <a href="works/chairshop.html" class="work-card has-preview">
       <img class="work-object"
-           src="img/chair1.png"
+           src="img/chair1.webp"
            alt="チェアショップ">
 
       <img class="work-preview"
-           src="img/desktop_chairshop.png"
+           src="img/desktop_chairshop.webp"
            alt="チェアショップ">
     </a>
 
@@ -552,7 +583,7 @@ function createSparkle(x, y) {
       >
       <img
         class="folder-texture"
-        src="img/file_blue_cutout.png"
+        src="img/file_blue_cutout.webp"
         alt=""
         aria-hidden="true"
       >
@@ -564,13 +595,73 @@ function createSparkle(x, y) {
 
       <div class="gallery-collage">
 
-        <img class="gallery-photo photo-1" src="img/frame_camera.png" alt="">
-        <img class="gallery-photo photo-2" src="img/frame_circle.png" alt="">
-        <img class="gallery-photo photo-3" src="img/frame_giza.png" alt="">
-        <img class="gallery-photo photo-4" src="img/frame_green.png" alt="">
-        <img class="gallery-photo photo-5" src="img/frame_heart.png" alt="">
-        <img class="gallery-photo photo-6" src="img/frame_polaroid.png" alt="">
-        <img class="gallery-photo photo-7" src="img/frame_silver.png" alt="">
+
+
+
+
+        <video
+          class="gallery-photo photo-1"
+          autoplay
+          muted
+          loop
+          playsinline>
+          <source src="img/camera.webm" type="video/webm">
+        </video>
+
+        <video
+          class="gallery-photo photo-2"
+          autoplay
+          muted
+          loop
+          playsinline>
+          <source src="img/circle.webm" type="video/webm">
+        </video>
+
+        <video
+          class="gallery-photo photo-3"
+          autoplay
+          muted
+          loop
+          playsinline>
+          <source src="img/giza_transparent.webm" type="video/webm">
+        </video>
+
+        <video
+          class="gallery-photo photo-4"
+          autoplay
+          muted
+          loop
+          playsinline>
+          <source src="img/green.webm" type="video/webm">
+        </video>
+
+        <video
+          class="gallery-photo photo-5"
+          autoplay
+          muted
+          loop
+          playsinline>
+          <source src="img/heart.webm" type="video/webm">
+        </video>
+
+        <video
+          class="gallery-photo photo-6"
+          autoplay
+          muted
+          loop
+          playsinline>
+          <source src="img/polaroid.webm" type="video/webm">
+        </video>
+
+        <video
+          class="gallery-photo photo-7"
+          autoplay
+          muted
+          loop
+          playsinline>
+          <source src="img/silver.webm" type="video/webm">
+        </video>
+
 
       </div>
 
@@ -608,9 +699,43 @@ function createSparkle(x, y) {
   
 <!-----------------💛💛💛 CONTACT 💛💛💛----------------->
 
-  <section id="contact" class="page-section page-section--contact">
-    <!-- CONTACTの内容 -->
-  </section>
+<section id="contact" class="page-section page-section--contact">
+
+  <div class="contact-envelope">
+
+    <!-- ① 封筒の下部分・本体 -->
+    <img
+      class="envelope-back"
+      src="img/envelope_back.webp"
+      alt=""
+    >
+
+    <!-- ② 中から飛び出すカード -->
+    <div class="contact-card">
+
+      <h2>LET'S CONNECT</h2>
+
+      <p>
+        Feel free to contact me.
+      </p>
+
+      <div class="contact-links">
+        <a href="mailto:gaemayu19@gmail.com">EMAIL</a>
+        <a href="https://www.instagram.com/jesuismyc/" target="_blank">INSTAGRAM</a>
+      </div>
+
+    </div>
+
+    <!-- ③ 封筒のポケット・手前部分 -->
+    <img
+      class="envelope-pocket"
+      src="img/envelope_pocket.webp"
+      alt=""
+    >
+
+  </div>
+
+</section>
 
 </main>
 

@@ -589,15 +589,15 @@ body.works-page main {
 
 .designfield_icon{
   width: 30%;
+  padding-left: 20px;
 }
 
 .designfield_icon img{
-  max-width: 80%;
+  max-width: 60%;
 }
 
 .designfield_text{
   width: 70%;
-  padding-left:10px;
 }
 
 .designfield_text h3{
@@ -610,8 +610,7 @@ body.works-page main {
   color: #fcf3e0;
 
   letter-spacing: -0.05em;
-  font-size: clamp(12px, 1.5vw, 16px);
-
+  font-size: clamp(11px, 1.5vw, 14px);
 }
 
 .designfield_text p{
@@ -727,50 +726,50 @@ filter: drop-shadow(4px 6px 2px rgba(0, 0, 0, 0.25));
   height: 100%;
 }
 
-.gallery-collage img {
+.gallery-collage video {
   position: absolute;
 }
 
 .photo-1 {
-  width: 22%;
-  top: 8%;
-  right: 21%;
+  width: 20%;
+  top: 10%;
+  right: 16%;
 }
 
 .photo-2 {
-  width: 20%;
-  bottom: 10%;
-  right: 45%;
+  width: 18%;
+  bottom: 5%;
+  right: 38%;
 }
 
 .photo-3 {
-  width: 25%;
-  bottom: 3%;
-  right: 15%;
+  width: 23%;
+  bottom: 5%;
+  right: 10%;
 }
 
 .photo-4 {
-  width: 20%;
-  bottom: 5%;
-  right: 68%;
+  width: 18%;
+  bottom: 10%;
+  right: 60%;
 }
 
 .photo-5 {
-  width: 17%;
-  top: 0;
-  right: 63%;
+  width: 13%;
+  top: 5%;
+  right: 52%;
 }
 
 .photo-6 {
-  width: 15%;
+  width: 13%;
   top: 5%;
-  right: 83%;
+  right: 70%;
 }
 
 .photo-7 {
-  width: 10%;
-  bottom: 5%;
-  right: 2%;
+  width: 8%;
+  bottom: 10%;
+  right: 0%;
 }
 
 /* =====================================================
@@ -789,13 +788,6 @@ body.top .site-header.is-hidden {
   transform: translateY(-110%);
 }
 
-.page-section--contact {
-  position: relative;
-  overflow: hidden;
-  background-color: var(--plum);
-  min-height: 100vh;
-  min-height: 100svh;
-}
 
 .contact-visual {
   position: relative;
@@ -817,6 +809,90 @@ body.top .site-header.is-hidden {
   z-index: 0;
 }
 
+
+/* ==========================
+   CONTACT
+========================== */
+
+.page-section--contact {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-color: var(--plum);
+}
+
+
+.contact-envelope {
+  position: relative;
+  height: 65vh;
+  width: auto;
+  aspect-ratio: 650 / 800;
+  margin-top: 100px;
+  overflow: visible;
+}
+
+/* 封筒の本体 */
+.envelope-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  left: 0;
+  top: 0;
+  z-index: 1;
+}
+
+/* 中のカード */
+.contact-card {
+  position: absolute;
+  z-index: 2;
+  width: 76%;
+  height: 42%;
+  left: 12%;
+  bottom: 28%;
+
+  background: rgba(248, 244, 232, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 5px 20px rgba(60, 50, 35, 0.12);
+
+  padding: 30px;
+  box-sizing: border-box;
+  text-align: center;
+
+  transform: translateY(25%);
+}
+
+/* 封筒のポケット */
+.envelope-pocket {
+  position: absolute;
+  width: 100%;
+  height: auto;
+  left: 0;
+  bottom: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* スクロールに合わせてカードが飛び出す */
+.contact-card {
+  transform: translateY(30%);
+  will-change: transform;
+}
+
+/* CONTACT スマホ */
+@media (max-width: 760px) {
+  .contact-envelope {
+    width: 78vw;
+    margin-top: 60px;
+  }
+
+  .contact-card {
+    padding: 16px;
+  }
+}
 
 
 /* =====================================================
