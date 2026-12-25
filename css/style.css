@@ -321,7 +321,6 @@ footer p{
   inset: 0;
   z-index: 20;
   width: 100%;
-  height: 100vh;
   height: 100svh;
   overflow: visible;
   pointer-events: none;
@@ -912,12 +911,12 @@ body.works-page .site-header.is-hidden {
 
 
 .folder {
-  top: 60%;
-  aspect-ratio: 709 / 688;
-  right: 20%;
+  top: 65%;
+  aspect-ratio: 709 / 888;
+  right: 15%;
   left: auto;
 
-  height: 75svh;
+  height: 85svh;
   width: auto;
 }
 
