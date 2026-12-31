@@ -456,6 +456,15 @@ body.works-page main {
   color: #F2EDE3;
   font-size: 12px;
   letter-spacing: 0.08em;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease;
+
+}
+
+.site-footer.is-visible {
+  opacity: 1;
+  visibility: visible;
 }
 
 .page-section--contact{
@@ -485,8 +494,9 @@ body.works-page main {
 }
 
 .folder--blue .profile > img{
-  max-width: 90%;
+  max-width: 100%;
   margin-bottom: 10px;
+  transform: rotate(-5deg);
 }
 
 .folder--blue .profile-title img{
@@ -716,6 +726,21 @@ filter: drop-shadow(4px 6px 2px rgba(0, 0, 0, 0.25));
   background-color: var(--white);
 }
 
+.work-card--empty img{
+  width: 40%;
+  animation: loading-rotate 1.2s steps(12) infinite;
+  transform-origin: center center;
+  filter: none;
+}
+
+@keyframes loading-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
 
 /* =====================================================
    TOP💙💙💙💙GALLERY
@@ -811,12 +836,12 @@ body.top .site-header.is-hidden {
 
 
 /* ==========================
-   CONTACT
+   CONTACT ENVELOPE
 ========================== */
 
 .page-section--contact {
   position: relative;
-  min-height: 100vh;
+  min-height: 135vh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -824,73 +849,147 @@ body.top .site-header.is-hidden {
   background-color: var(--plum);
 }
 
-
+/* 封筒全体 */
 .contact-envelope {
   position: relative;
-  height: 65vh;
+  height: 78vh;
   width: auto;
   aspect-ratio: 650 / 800;
-  margin-top: 100px;
-  overflow: visible;
+  margin-top: 40px;
+  flex-shrink: 0;
 }
 
-/* 封筒の本体 */
+/* 封筒の背面 */
 .envelope-back {
   position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  left: 0;
-  top: 0;
   z-index: 1;
 }
 
-/* 中のカード */
-.contact-card {
+/* 中の素材を配置するエリア */
+.contact-insert {
   position: absolute;
+  inset: 0;
   z-index: 2;
-  width: 76%;
-  height: 42%;
-  left: 12%;
-  bottom: 28%;
-
-  background: rgba(248, 244, 232, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: 0 5px 20px rgba(60, 50, 35, 0.12);
-
-  padding: 30px;
-  box-sizing: border-box;
-  text-align: center;
-
-  transform: translateY(25%);
 }
 
-/* 封筒のポケット */
-.envelope-pocket {
+
+
+.lace-text h2 {
+  font-size: clamp(12px, 1.2vw, 20px);
+  margin: 0 0 15px;
+}
+
+.lace-text p {
+  font-size: 12px;
+  margin: 0 0 15px;
+}
+
+.contact-links {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+}
+
+.lace-text p {
+  font-size: 12px;
+  margin: 0 0 15px;
+}
+
+.contact-links {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+}
+
+/* 名刺 */
+.contact-business-card {
   position: absolute;
+  width: 56%;
+  left: 28%;
+  bottom: 15%;
+  height: auto;
+  z-index: 3;
+  transform-origin: center center;
+}
+
+/* 貝殻 */
+.contact-shell {
+  position: absolute;
+  width: 25%;
+  left: 40%;
+  top: 65%;
+  height: auto;
+  z-index: 4;
+  transform-origin: center center;
+}
+
+/* レース */
+.lace-group {
+  position: absolute;
+  width: 48%;
+  left: 10%;
+  bottom: 0;
+  z-index: 1;
+  transform-origin: center center;
+}
+
+.contact-lace {
+  display: block;
   width: 100%;
   height: auto;
-  left: 0;
-  bottom: 0;
-  z-index: 3;
+}
+
+/* レース内の文字 */
+.lace-text {
+  position: absolute;
+  inset: 30% 12% 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--plum);
+  z-index: 2;
+}
+
+/* 封筒の手前 */
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 5;
   pointer-events: none;
 }
 
-/* スクロールに合わせてカードが飛び出す */
-.contact-card {
-  transform: translateY(30%);
-  will-change: transform;
-}
-
-/* CONTACT スマホ */
+/* スマホ */
 @media (max-width: 760px) {
   .contact-envelope {
-    width: 78vw;
+    height: 55vh;
     margin-top: 60px;
   }
 
-  .contact-card {
-    padding: 16px;
+  .lace-text p,
+  .contact-links {
+    font-size: 9px;
+  }
+}
+
+/* スマホ */
+@media (max-width: 760px) {
+  .contact-envelope {
+    height: 55vh;
+    margin-top: 60px;
+  }
+
+  .lace-text p,
+  .contact-links a {
+    font-size: 9px;
   }
 }
 

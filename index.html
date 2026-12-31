@@ -116,38 +116,69 @@ function createSparkle(x, y) {
   }, 800);
 }
 
-// 封筒
-
-document.addEventListener("DOMContentLoaded", () => {
-  const section = document.querySelector(".page-section--contact");
-  const card = document.querySelector(".contact-card");
-
-  if (!section || !card) return;
-
-  function moveCard() {
-    const rect = section.getBoundingClientRect();
-    const windowHeight = window.innerHeight;
-
-    // CONTACTが画面に入ってから出るまでの進行度
-    const progress = Math.max(
-      0,
-      Math.min(1, (windowHeight - rect.top) / (windowHeight + rect.height))
-    );
-
-    // 30%下から110%上まで移動
-    const y = 80 - progress * 200;
-
-    card.style.transform = `translateY(${y}%)`;
-  }
-
-  window.addEventListener("scroll", moveCard, { passive: true });
-  window.addEventListener("resize", moveCard);
-
-  moveCard();
-});
-
 </script>
 
+<!-----------------💛💛💛 封筒 💛💛💛----------------->
+
+<script src="js/folder-scroll.js" defer></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const envelope = document.querySelector(".contact-envelope");
+  const lace = document.querySelector(".lace-group");
+  const card = document.querySelector(".contact-business-card");
+  const shell = document.querySelector(".contact-shell");
+  const footer = document.querySelector(".site-footer");
+
+if (!envelope || !lace || !card || !shell) return;
+
+  function animateContact() {
+    const rect = envelope.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const vw = rect.width;
+
+    // 飛び出し始めるタイミングと、動く距離を別々に設定
+    const startDelay = vh * -0.25;
+    const travel = vh * 0.2;
+
+    let progress = (vh - rect.bottom - startDelay) / travel;
+
+    progress = Math.max(0, Math.min(1, progress));
+
+    // 全部飛び出し終わったらフッターを表示
+    if (footer) {
+      footer.classList.toggle("is-visible", progress >= 1);
+    }
+
+    // 動きに緩急をつける
+    const ease = progress * progress * (3 - 2 * progress);
+
+
+    // レース：左へ大きく、上へ少し
+    lace.style.transform = `
+      translate(${-vw * 0.1 * ease}px, ${-rect.height * 0.42 * ease}px)
+      rotate(${-15 * ease}deg)
+    `;
+
+    // 名刺：右への移動を抑えて、上へ
+    card.style.transform = `
+      translate(${vw * 0.15 * ease}px, ${-rect.height * 0.45 * ease}px)
+      rotate(${15 * ease}deg)
+    `;
+
+    // 貝殻：名刺の右上へ
+    shell.style.transform = `
+      translate(${vw * 0.20 * ease}px, ${-rect.height * 0.7 * ease}px)
+      rotate(${350 * ease}deg)
+    `;
+  }
+
+  window.addEventListener("scroll", animateContact, { passive: true });
+  window.addEventListener("resize", animateContact);
+
+  animateContact();
+});
+</script>
 
 <!-----------------💛💛💛 フォント 💛💛💛----------------->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -564,7 +595,9 @@ document.addEventListener("DOMContentLoaded", () => {
     </a>
 
     <!-- 空きスペース -->
-    <div class="work-card work-card--empty"></div>
+    <div class="work-card work-card--empty">
+      <img src="img/loading.png" alt="準備中">
+    </div>
 
   </div>
 
@@ -703,39 +736,47 @@ document.addEventListener("DOMContentLoaded", () => {
 
   <div class="contact-envelope">
 
-    <!-- ① 封筒の下部分・本体 -->
-    <img
-      class="envelope-back"
-      src="img/envelope_back.webp"
-      alt=""
-    >
+    <!-- 封筒の背面 -->
+    <img class="envelope-back"
+         src="img/envelope_back.webp" alt="">
 
-    <!-- ② 中から飛び出すカード -->
-    <div class="contact-card">
+    <div class="contact-insert">
 
-      <h2>LET'S CONNECT</h2>
+      <!-- レースと文字をひとつにまとめる -->
+      <div class="lace-group">
+        <img class="contact-lace"
+             src="img/card.png" alt="">
 
-      <p>
-        Feel free to contact me.
-      </p>
-
-      <div class="contact-links">
-        <a href="mailto:gaemayu19@gmail.com">EMAIL</a>
-        <a href="https://www.instagram.com/jesuismyc/" target="_blank">INSTAGRAM</a>
+        <div class="lace-text">
+          <h2>LET'S CONNECT</h2>
+          <p>Feel free to contact me.</p>
+          <div class="contact-links">
+            <a href="mailto:gaemayu19@gmail.com">EMAIL</a>
+            <a href="https://www.instagram.com/jesuismyc/"
+               target="_blank">INSTAGRAM</a>
+          </div>
+        </div>
       </div>
+
+      <!-- 名刺 -->
+      <img class="contact-business-card"
+           src="img/businesscard.webp"
+           alt="Mayuko Gunji Business Card">
+
+      <!-- 貝殻 -->
+      <img class="contact-shell"
+           src="img/shell.webp" alt="">
 
     </div>
 
-    <!-- ③ 封筒のポケット・手前部分 -->
-    <img
-      class="envelope-pocket"
-      src="img/envelope_pocket.webp"
-      alt=""
-    >
+    <!-- 封筒の手前 -->
+    <img class="envelope-pocket"
+         src="img/envelope_pocket.webp" alt="">
 
   </div>
 
 </section>
+
 
 </main>
 
@@ -764,7 +805,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-  <script src="js/folder-scroll.js" defer></script>
+
 </body>
 
 </html>
